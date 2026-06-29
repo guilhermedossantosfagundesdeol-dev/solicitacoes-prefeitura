@@ -88,6 +88,11 @@ app.put('/api/solicitacoes/:id', async (req, res) => {
     }
 });
 
+// Rota coringa para garantir que qualquer acesso direto entregue o index.html
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 // Iniciar servidor local
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
